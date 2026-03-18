@@ -25,18 +25,18 @@ public class Operazione {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;
 	
-	@NotNull(message = "La data è obbligatoria")
+	@NotNull(message = "Date is required")
 	private LocalDate data;
 	
-	@NotNull(message = "La descrizione è obbligatoria")
-	@Pattern(regexp = "[a-zA-Z0-9àèìòù\\s'.]{1,255}", message = "Descrizione troppo lunga o con caratteri non ammessi")
+	@NotNull(message = "Description is required")
+	@Pattern(regexp = "[a-zA-Z0-9àèìòù\\s'.]{1,255}", message = "Description too long or contains invalid characters")
 	private String descrizione;
 	
-	@NotNull(message = "L'importo è obbligatorio")
-	@Positive(message = "L'importo deve essere positivo")
+	@NotNull(message = "Amount is required")
+	@Positive(message = "Amount must be positive")
 	private Double importo;
 	
-	@NotNull(message = "L'indicazione ENTRATA o USCITA è obbligatoria")
+	@NotNull(message = "Income or Expense indication is required")
 	@Enumerated(EnumType.STRING)
 	private Tipo tipo;
 

@@ -38,7 +38,7 @@ public class BalanceController {
 	        return "operation";
 	    }
 	    operazioneService.saveOperazione(operazione);
-	    model.addAttribute("success", "Operazione registrata con successo!");
+	    model.addAttribute("success", "Operation registered successfully!");
 	    model.addAttribute("operazione", new Operazione());
 	    return "operation";
 	}
@@ -53,7 +53,7 @@ public class BalanceController {
 	}
 	
 	@PostMapping("/delete/{id}")
-	public String deleteOperazione(@PathVariable("id") Integer id) {
+	public String deleteOperazione(@PathVariable Integer id) {
 		operazioneService.deleteOperazione(id);
 		return "redirect:/balance";
 	}
